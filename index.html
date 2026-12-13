@@ -1,0 +1,248 @@
+ 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Os 365 dias da Duda</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #071b46, #235cba, #172554);
+  background-size: 300% 300%;
+  animation: fundo 12s infinite alternate;
+  color: white;
+  text-align: center;
+}
+@keyframes fundo {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.estrela {
+  position: fixed;
+  color: #ffe477;
+  pointer-events: none;
+  animation: brilhar 3s infinite alternate;
+}
+@keyframes brilhar {
+  from { opacity: .2; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1.4); }
+}
+.tela {
+  display: none;
+  min-height: 100vh;
+  padding: 60px 20px;
+  position: relative;
+}
+.ativa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: entrada .8s ease;
+}
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+h1 {
+  font-size: clamp(42px, 9vw, 85px);
+  margin: 15px 0;
+  color: #ffe477;
+  text-shadow: 0 0 25px #eab30888;
+}
+h2 {
+  font-size: 35px;
+  color: #ffe477;
+}
+p {
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 650px;
+  white-space: pre-wrap;
+}
+button {
+  background: #ffe477;
+  color: #102b58;
+  border: none;
+  border-radius: 40px;
+  padding: 16px 28px;
+  margin: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 25px #ffe477;
+}
+.secundario {
+  background: transparent;
+  color: white;
+  border: 2px solid #ffe477;
+}
+input, textarea {
+  width: min(100%, 450px);
+  padding: 15px;
+  margin: 8px;
+  border: none;
+  border-radius: 15px;
+  font-size: 16px;
+  font-family: inherit;
+}
+textarea {
+  min-height: 100px;
+}
+img {
+  max-width: 85%;
+  max-height: 320px;
+  border: 8px solid white;
+  border-radius: 15px;
+  margin: 15px;
+  object-fit: contain;
+}
+small {
+  letter-spacing: 3px;
+  color: #ffe477;
+}
+</style>
+</head>
+<body>
+
+<section class="tela ativa" id="inicio">
+  <small>✦ RETROSPECTIVA 2026 ✦</small>
+  <h1>Os 365 dias<br>da Duda</h1>
+  <p>365 dias, infinitas lembranças e uma história que só eu poderia viver.</p>
+  <button onclick="comecar()">Reviver minhas memórias ✨</button>
+  <button class="secundario" onclick="mostrar('criar')">
+    Criar meus próprios 365 dias
+  </button>
+  <p>Feito com amor, por Duda ♡</p>
+</section>
+
+<section class="tela" id="retrospectiva">
+  <small id="contador"></small>
+  <h2 id="titulo"></h2>
+  <img id="foto" alt="Minha memória" hidden>
+  <p id="mensagem"></p>
+  <button onclick="proximo()">Continuar ✦</button>
+  <button class="secundario" onclick="mostrar('inicio')">Voltar ao início</button>
+</section>
+
+<section class="tela" id="criar">
+  <h2>Crie sua retrospectiva ✨</h2>
+  <input id="nome" placeholder="Seu nome">
+  <textarea id="momentos" placeholder="Seus melhores momentos de 2026"></textarea>
+  <textarea id="conquistas" placeholder="Suas maiores conquistas"></textarea>
+  <textarea id="pessoas" placeholder="Pessoas especiais do seu ano"></textarea>
+  <textarea id="aprendizados" placeholder="O que você aprendeu"></textarea>
+  <textarea id="carta" placeholder="Sua carta para 2027"></textarea>
+  <p>Escolha uma foto especial:</p>
+  <input type="file" id="arquivo" accept="image/*">
+  <button onclick="criar()">Gerar minha retrospectiva 💛</button>
+  <button class="secundario" onclick="mostrar('inicio')">Voltar</button>
+</section>
+
+<section class="tela" id="fim">
+  <h1>Obrigada, 2026!</h1>
+  <p>Que venha um novo capítulo, cheio de sonhos, amor e novas memórias.</p>
+  <h2>Bem-vindo, 2027! ✨</h2>
+  <button onclick="mostrar('inicio')">Recomeçar</button>
+  <button class="secundario" onclick="mostrar('criar')">Criar minha retrospectiva</button>
+</section>
+
+<script>
+for (let i = 0; i < 65; i++) {
+  const estrela = document.createElement('span');
+  estrela.className = 'estrela';
+  estrela.textContent = '✦';
+  estrela.style.left = Math.random() * 100 + '%';
+  estrela.style.top = Math.random() * 100 + '%';
+  estrela.style.fontSize = (5 + Math.random() * 15) + 'px';
+  estrela.style.animationDelay = Math.random() * 3 + 's';
+  document.body.prepend(estrela);
+}
+
+function mostrar(id) {
+  document.querySelectorAll('.tela').forEach(t => {
+    t.classList.remove('ativa');
+  });
+  document.getElementById(id).classList.add('ativa');
+  window.scrollTo(0, 0);
+}
+
+let paginas = [];
+let atual = 0;
+let imagem = '';
+
+function comecar() {
+  imagem = '';
+  paginas = [
+    ['Meu 2026', 'Um ano de mudanças, sentimentos e novas histórias.'],
+    ['Meus melhores momentos', 'Aqui vamos colocar minhas lembranças favoritas.'],
+    ['Minhas conquistas', 'Aqui vou contar tudo que conquistei.'],
+    ['Pessoas especiais', 'Aqui estarão as pessoas que marcaram meu ano.'],
+    ['Meus aprendizados', 'Cada experiência trouxe um novo aprendizado.'],
+    ['Carta para 2027', 'Que o próximo ano seja cheio de novas possibilidades.']
+  ];
+  atual = 0;
+  exibir();
+}
+
+function exibir() {
+  document.getElementById('contador').textContent =
+    (atual + 1) + ' / ' + paginas.length;
+  document.getElementById('titulo').textContent = paginas[atual][0];
+  document.getElementById('mensagem').textContent = paginas[atual][1];
+  const foto = document.getElementById('foto');
+  foto.hidden = !(imagem && atual === 0);
+  if (!foto.hidden) foto.src = imagem;
+  mostrar('retrospectiva');
+}
+
+function proximo() {
+  atual++;
+  if (atual >= paginas.length) {
+    mostrar('fim');
+  } else {
+    exibir();
+  }
+}
+
+function criar() {
+  const valor = id => document.getElementById(id).value.trim();
+  const nome = valor('nome');
+  if (!nome) {
+    alert('Digite seu nome primeiro!');
+    return;
+  }
+  paginas = [
+    ['Os 365 dias — ' + nome, 'Minha história de 2026 ✨'],
+    ['Meus melhores momentos', valor('momentos')],
+    ['Minhas conquistas', valor('conquistas')],
+    ['Pessoas especiais', valor('pessoas')],
+    ['Meus aprendizados', valor('aprendizados')],
+    ['Carta para 2027', valor('carta')]
+  ].filter(p => p[1]);
+  atual = 0;
+  imagem = '';
+  const arquivo = document.getElementById('arquivo').files[0];
+  if (arquivo) {
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      imagem = leitor.result;
+      exibir();
+    };
+    leitor.readAsDataURL(arquivo);
+  } else {
+    exibir();
+  }
+}
+</script>
+</body>
+</html>
